@@ -1,1 +1,0 @@
-import{f as e}from"./clips-7Cm-_Xmw.js";import{xt as t}from"./NewGame-DKo7fBx4.js";import{E as n,T as r}from"./Light-DLHfmwHV.js";var i=(i,a)=>a<-60?n(r(a)):i>t.x0&&i<t.x1&&a>t.z0&&a<t.z1?0:i<-7.6?Math.max(0,e(a)-5):i>7.6?Math.max(0,e(a)-3):e(a);export{i as t};
