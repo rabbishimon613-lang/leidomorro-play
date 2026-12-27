@@ -1,0 +1,6 @@
+/art/*
+  Cache-Control: public, max-age=86400
+/diario/diario.json
+  Cache-Control: no-cache
+/*
+  X-Content-Type-Options: nosniff
