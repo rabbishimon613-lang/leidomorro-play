@@ -1,0 +1,1 @@
+import{M as e,v as t,y as n}from"./now-DlG6I23m.js";import{Pt as r}from"./NewGame-BEAXRs-N.js";var i=(i,a)=>a<-60?n(t(a)):i>r.x0&&i<r.x1&&a>r.z0&&a<r.z1?0:i<-7.6?Math.max(0,e(a)-5):i>7.6?Math.max(0,e(a)-3):e(a);export{i as t};
