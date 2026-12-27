@@ -1,0 +1,1 @@
+import{A as e,_ as t,g as n}from"./hill-FDxGTYho.js";import{xt as r}from"./NewGame-De0WZY1N.js";var i=(i,a)=>a<-60?t(n(a)):i>r.x0&&i<r.x1&&a>r.z0&&a<r.z1?0:i<-7.6?Math.max(0,e(a)-5):i>7.6?Math.max(0,e(a)-3):e(a);export{i as t};
