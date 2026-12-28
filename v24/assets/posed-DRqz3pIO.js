@@ -1,0 +1,1 @@
+var e=new Map,t=new Map;function n(e,t,n){for(let[r,i]of[[`q`,4],[`f`,4],[`p`,3]]){let a=e[r],o=t[r];for(let e=0;e<a.length;e+=i){let t=0,r=0;for(let n=0;n<i;n++)t+=a[e+n]*o[e+n];let s=i===4&&t<0?-1:1;for(let t=0;t<i;t++)r+=(a[e+t]=a[e+t]*(1-n)+o[e+t]*n*s)**2;if(i===4)for(let t=0;t<4;t++)a[e+t]/=Math.sqrt(r)||1}}return e}export{n,e as r,t};
