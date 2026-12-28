@@ -1,0 +1,1 @@
+var e=new URL(`tonho-pc-DSgY_KPc.glb`,import.meta.url).href,t=new URL(`tonho-phone-BiTx-LSg.glb`,import.meta.url).href;export{e as n,t};

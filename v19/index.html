@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <title>Lei do Morro</title>
+    <style>html,body{background:#060b1f}#curtain{z-index:300;color:#fbeed3;text-align:center;-webkit-user-select:none;user-select:none;background:#060b1f;place-content:center;justify-items:center;gap:22px;padding:24px;font:600 17px/1.4 Barlow,system-ui,sans-serif;transition:opacity .45s ease-out;display:grid;position:fixed;inset:0}#curtain.up{opacity:0;pointer-events:none}#flags{border-top:2px solid #ffffff40;gap:5px;padding-top:3px;display:flex}#flags i{clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);transform-origin:50% 0;background:#ffffff1a;width:20px;height:27px;transition:background .4s;animation:1.7s ease-in-out infinite alternate sway}@keyframes sway{0%{transform:rotate(-9deg)skew(4deg)}to{transform:rotate(9deg)skew(-4deg)}}#doing,#tip{justify-items:center;margin:0;display:grid}#doing{color:#fbeed3b8;font-size:15px}#tip{max-width:22em;min-height:4.2em;margin-top:14px;font-size:20px}#curtain span{opacity:0;will-change:opacity;grid-area:1/1}@media (height<=420px){#curtain{gap:12px}#tip{max-width:32em;min-height:2.8em;margin:0;font-size:18px}}@media (prefers-reduced-motion:reduce){#flags i{animation:none}}</style>
+    <script type="module" crossorigin src="./assets/index-d3dLKF5I.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cd8xw0f3.css">
+  </head>
+  <body>
+    <div id="curtain" role="progressbar" aria-label="Carregando"><div id="flags"></div><p id="doing"></p><p id="tip"></p></div>
+    <script>
+      // The loading screen. It runs before the game's code is here, counts what arrives, and always has something new to say.
+      (() => {
+        const $ = (id) => document.getElementById(id), touch = matchMedia("(pointer: coarse)").matches;
+        const TOTAL = Number("7239034") || 9e6; // of the first picture, written by the build
+        const COLOURS = ["#e8452c", "#f3b52e", "#1f8a4c", "#2f6fd0", "#e87fae", "#f4ead2"];
+        const flags = Array.from({ length: 11 }, (_, i) => {
+          const f = $("flags").appendChild(document.createElement("i"));
+          f.style.animationDelay = `${-i * 0.23}s`;
+          return f;
+        });
+        const TIPS = [
+          touch ? "Empurra o direcional até a borda pra correr." : "Shift corre. Na escada, só apressa.",
+          touch ? "Correndo, pula na frente do muro: ele passa por cima." : "Correndo, aperta Espaço na frente do muro: ele passa por cima.",
+          "Laje também é caminho. Muito beco se resolve por cima.",
+          touch ? "O celular fica no canto. No mapa, toca no lugar e pede a rota." : "M abre o celular. No mapa, escolhe o lugar e pede a rota.",
+          "O primeiro celular é um Bicirola. Não espera milagre.",
+          "Aqui ninguém te conhece ainda. Por enquanto.",
+          "Quase tudo na praça aceita Picas. Fiado, só amanhã.",
+          "Três da tarde o sol pega na praça. De noite, o morro acende.",
+          "Não tem missão te esperando. Anda por aí.",
+          touch ? "Na pausa dá pra mudar o tamanho e o lado dos botões." : "Esc muda a câmera, a imagem e o som.",
+          "Tem gente que só passa. Tem gente que repara em você.",
+          "Se perder, desce. Toda escada acaba na praça.",
+        ].sort(() => Math.random() - 0.5);
+        const DOING = [
+          "Subindo o morro", "Assentando tijolo", "Calçando a praça", "Tapando buraco", "Rebocando parede", "Pintando fachada", "Pendurando roupa no varal",
+          "Esticando a fiação", "Enchendo a caixa d'água", "Trocando o botijão", "Botando o sol no lugar", "Arrumando as cadeiras", "Ligando o rádio do boteco",
+          "Acordando os vizinhos", "Abrindo a barraca de pipoca", "Soltando os cachorros", "Varrendo a calçada", "Conferindo o troco", "Esperando o ônibus",
+        ];
+        /** Lines one after another in one place, each `each` seconds long, round and round. */
+        const turn = (id, lines, each) => {
+          const all = lines.length * each, on = 100 / lines.length, fade = (25 / all);
+          const css = document.head.appendChild(document.createElement("style"));
+          css.textContent = `@keyframes ${id} { 0% { opacity: 0 } ${fade}% { opacity: 1 } ${on - fade}% { opacity: 1 } ${on}%, 100% { opacity: 0 } }`;
+          lines.forEach((line, i) => {
+            const span = $(id).appendChild(document.createElement("span"));
+            span.textContent = line;
+            span.style.animation = `${id} ${all}s linear ${i * each}s infinite`;
+          });
+        };
+        turn("doing", DOING, 1.1);
+        turn("tip", TIPS, 4.5);
+        let bytes = 0, share = 0, shown = 0;
+        const see = (list) => {
+          for (const e of list.getEntries()) {
+            if (/diario|first\.json/.test(e.name)) continue;
+            bytes += e.encodedBodySize || e.decodedBodySize || 0;
+          }
+          share = Math.max(share, Math.min(0.88, (0.88 * bytes) / TOTAL));
+        };
+        try { new PerformanceObserver(see).observe({ type: "resource", buffered: true }); } catch {}
+        const step = () => {
+          shown += Math.max((share - shown) * 0.25, shown < 0.96 ? 0.0015 : 0); // it creeps on even while one big thing is worked on
+          flags.forEach((f, i) => (f.style.background = i / flags.length < shown ? COLOURS[i % COLOURS.length] : ""));
+        };
+        let every = setInterval(step, 120);
+        const curtain = $("curtain");
+        step();
+        window.curtain = {
+          /** 0 to 1, from the game: the work after the last file. */
+          at: (part) => (share = Math.max(share, part)),
+          up() {
+            clearInterval(every);
+            flags.forEach((f, i) => (f.style.background = COLOURS[i % COLOURS.length]));
+            curtain.classList.add("up");
+            setTimeout(() => curtain.classList.contains("up") && curtain.remove(), 600);
+          },
+          /** Again, after the man is made: flags start over, the lines go on. */
+          down() {
+            clearInterval(every);
+            shown = share = 0.3; // most of the street came in while he was being made
+            curtain.classList.remove("up");
+            document.body.prepend(curtain);
+            every = setInterval(step, 120);
+          },
+        };
+      })();
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
