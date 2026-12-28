@@ -1,0 +1,1 @@
+function e(e,t,n,r){if(e instanceof Int8Array)return t.set(e,n);for(let i=0;i<r;i++)for(let r=0;r<3;r++)t[n+i*4+r]=Math.round(e[i*3+r]*127)}export{e as t};
