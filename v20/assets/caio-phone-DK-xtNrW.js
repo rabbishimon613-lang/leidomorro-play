@@ -1,0 +1,1 @@
+var e=new URL(`caio-pc-DEYnNzah.glb`,import.meta.url).href,t=new URL(`caio-phone-tTex2ovf.glb`,import.meta.url).href;export{e as n,t};

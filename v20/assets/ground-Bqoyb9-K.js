@@ -1,0 +1,1 @@
+import{D as e,O as t,R as n}from"./light-BMbTs_81.js";import{Nt as r}from"./Leave-64N7xPW1.js";var i=null,a=e=>void(i=e),o=(a,o)=>i?i(a,o):o<-60?t(e(o)):a>r.x0&&a<r.x1&&o>r.z0&&o<r.z1?0:a<-7.6?Math.max(0,n(o)-5):a>7.6?Math.max(0,n(o)-3):n(o);export{a as n,o as t};
