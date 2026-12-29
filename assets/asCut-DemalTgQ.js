@@ -1,0 +1,1 @@
+import{I as e,Vt as t,kt as n}from"./index-BgdyED5i.js";var r=r=>({...n(r),grown:t(r,e().minute)||void 0});export{r as asCut};
