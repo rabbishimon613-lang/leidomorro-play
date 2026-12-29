@@ -9,9 +9,9 @@
     <link rel="preload" as="image" href="./first-view.webp" fetchpriority="high" />
     <title>Lei do Morro</title>
     <style>html,body{background:#060b1f}#curtain{z-index:300;touch-action:none;color:#fbeed3;text-align:center;-webkit-user-select:none;user-select:none;background:#060b1f;place-content:end center;justify-items:center;gap:12px;padding:24px;font:600 17px/1.4 Barlow,system-ui,sans-serif;transition:opacity .45s ease-out;display:grid;position:fixed;inset:0;overflow:hidden}#view,#shade{position:absolute;inset:0}#pan{transition:transform .35s ease-out;position:absolute;inset:-5%}#view img{object-fit:cover;object-position:50% 35%;opacity:0;width:100%;height:100%;transition:opacity .6s;animation:26s ease-in-out infinite alternate drift}#view img.in{opacity:1}@keyframes drift{0%{transform:scale(1.02)translate(-1.6%)}to{transform:scale(1.09)translate(1.6%)}}#shade{background:linear-gradient(#060b1f00 40%,#060b1fc7 78%,#060b1feb)}#flags,#doing,#tip{text-shadow:0 1px 3px #000;position:relative}#curtain.up{opacity:0;pointer-events:none}#flags{border-top:2px solid #ffffff40;gap:5px;padding-top:3px;display:flex}#flags i{clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);transform-origin:50% 0;background:#ffffff4d;width:20px;height:27px;transition:background .4s;animation:1.7s ease-in-out infinite alternate sway}@keyframes sway{0%{transform:rotate(-9deg)skew(4deg)}to{transform:rotate(9deg)skew(-4deg)}}#doing,#tip{justify-items:center;margin:0;display:grid}#doing{color:#fbeed3b8;font-size:15px}#tip{max-width:22em;min-height:4.2em;margin-top:14px;font-size:20px}#curtain span{opacity:0;will-change:opacity;grid-area:1/1}@media (height<=420px){#curtain{gap:8px;padding-bottom:12px}#tip{max-width:32em;min-height:2.8em;margin:0;font-size:18px}}@media (prefers-reduced-motion:reduce){#flags i,#view img{animation:none}}</style>
-    <script type="module" crossorigin src="./assets/index-BnriwKaY.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cd8xw0f3.css">
+    <script type="module" crossorigin src="../assets/index-BnriwKaY.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/rolldown-runtime-BLXQ4ufn.js">
+    <link rel="stylesheet" crossorigin href="../assets/index-Cd8xw0f3.css">
   </head>
   <body>
     <div id="curtain" role="progressbar" aria-label="Carregando"><div id="view"><div id="pan"><img alt="" src="./first-view.webp" fetchpriority="high" onload="this.className='in'" /></div></div><div id="shade"></div><div id="flags"></div><p id="doing"></p><p id="tip"></p></div>
@@ -84,7 +84,7 @@
           const fade = setInterval(() => ((s.volume = Math.max(0, s.volume - 0.05)), s.volume || (clearInterval(fade), s.pause())), 40);
         };
         curtain.addEventListener("pointerdown", () => {
-          const from = "assets/place-street-MV8u8BiP.mp3";
+          const from = "../assets/place-street-MV8u8BiP.mp3";
           if (street || from.startsWith("__")) return;
           street = new Audio(from);
           street.loop = true;

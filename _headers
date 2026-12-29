@@ -1,4 +1,6 @@
-/:version/assets/*
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/early/assets/*
   Cache-Control: public, max-age=31536000, immutable
 /art/*
   Cache-Control: public, max-age=86400

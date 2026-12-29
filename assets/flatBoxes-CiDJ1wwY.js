@@ -1,0 +1,113 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./sunBake-BmltgHaw.js","./three.core-lnTAXZ0T.js"])))=>i.map(i=>d[i]);
+import{i as a}from"./index-CFfVToed.js";import{$n as c,$r as l,E as p,Rn as i,U as e,Yt as o,ft as s,io as t,mt as n,ro as u,tr as d,ut as f}from"./three.core-lnTAXZ0T.js";import{Pt as r,c as m,u as h}from"./sky-DCQvo0h-.js";import{a as g,n as _,t as v}from"./lamps-RgR6eb5E.js";var y=[8,12,16],b=80,x=[.27,.21,.16].map(e=>e/(1-e)),ee=[90,-90,0,180].map(e=>[-35,0,35].flatMap(t=>[-55,-20,12,45].map(n=>{let r=d.degToRad(e+t),i=d.degToRad(n);return[Math.sin(r)*Math.cos(i),Math.sin(i),Math.cos(r)*Math.cos(i)]}))),S=6,te=24,C=4;function w(e,t=1,n=e){let r=e.filter(e=>e.max.y>.05);if(!r.length)return null;let i=r.reduce((e,t)=>e.union(t),new p),a=i.min.clone().addScalar(-1).setY(0),o=i.max.clone().addScalar(1),s=new u(t,t*1.2,t);for(;(o.x-a.x)/s.x*((o.y-a.y)/s.y)*((o.z-a.z)/s.z)>6e4;)s.multiplyScalar(1.15);let[c,l,f]=[Math.ceil((o.x-a.x)/s.x),Math.ceil((o.y-a.y)/s.y),Math.ceil((o.z-a.z)/s.z)],m=new Map;for(let e of r)for(let t=Math.floor(e.min.x/S);t<=Math.floor(e.max.x/S);t++)for(let n=Math.floor(e.min.z/S);n<=Math.floor(e.max.z/S);n++){let r=`${t},${n}`;m.has(r)||m.set(r,[]),m.get(r).push(e)}let g={t:0,axis:0,sign:0};function _(e,t,n,r,i,a,o){let s=i<0?-t/i:1/0;g.axis=1,g.sign=1;let c=``;for(let l=0;l<Math.min(s,o)+S/2;l+=S/2){let o=`${Math.floor((e+r*l)/S)},${Math.floor((n+a*l)/S)}`;if(o!==c){c=o;for(let c of m.get(o)??[]){let o=(c.min.x-e)/r,l=(c.max.x-e)/r,u=(c.min.y-t)/i,d=(c.max.y-t)/i,f=(c.min.z-n)/a,p=(c.max.z-n)/a,m=Math.min(o,l),h=Math.min(u,d),_=Math.max(m,h,Math.min(f,p));_<=0||_>=s||Math.min(Math.max(o,l),Math.max(u,d),Math.max(f,p))<_||(s=_,g.axis=_===m?0:_===h?1:2,g.sign=-Math.sign(g.axis===0?r:g.axis===1?i:a))}}}return g.t=s,s<=o}let v=y.map(e=>{let{altitude:t,azimuth:n}=h(b,e*60),r=d.degToRad(n),i=d.degToRad(Math.max(t,1));return[Math.cos(i)*Math.sin(r),Math.sin(i),-Math.cos(i)*Math.cos(r)]}),x=new Map;function w(e,t,n,r,i){let a=`${Math.round(e*2)},${Math.round(t*2)},${Math.round(n*2)},${r}${i}`,o=x.get(a);if(!o){let s=[0,0,0];s[r]=i,o=v.map(([r,i,a])=>{let o=s[0]*r+s[1]*i+s[2]*a;return o>0&&!_(e+s[0]*.05,t+s[1]*.05,n+s[2]*.05,r,i,a,48)?o:0}),x.set(a,o)}return o}let T=y.length,E=new Uint8Array(c*l*f*T*4),D=new Uint8Array(c*l*f);for(let e=0;e<f;e++)for(let t=0;t<c;t++){let i=a.x+(t+.5)*s.x,o=a.z+(e+.5)*s.z,u=r.filter(e=>i>e.min.x-4&&i<e.max.x+4&&o>e.min.z-4&&o<e.max.z+4);if(u.length&&n.some(e=>i>e.min.x-C&&i<e.max.x+C&&o>e.min.z-C&&o<e.max.z+C))for(let n=0;n<l;n++){let r=a.y+(n+.5)*s.y;u.some(e=>i>e.min.x&&i<e.max.x&&r>e.min.y&&r<e.max.y&&o>e.min.z&&o<e.max.z)?D[t+c*(n+l*e)]=1:ee.forEach((a,s)=>{let u=Array(T).fill(0);for(let[e,t,n]of a){if(!_(i,r,o,e,t,n,te))continue;let a=g.t;w(i+e*a,r+t*a,o+n*a,g.axis,g.sign).forEach((e,t)=>u[t]+=e)}u.forEach((r,i)=>E[(t+c*(n+l*(e+f*i)))*4+s]=Math.round(255*r/a.length))})}}let O=[1,-1,c,-c,c*l,-c*l];for(let e=0;e<D.length;e++){if(!D[e])continue;let t=O.map(t=>e+t).filter(e=>e>=0&&e<D.length&&!D[e]);for(let n=0;n<T;n++)for(let r=0;r<4;r++)E[(e+n*D.length)*4+r]=t.length?t.reduce((e,t)=>e+E[(t+n*D.length)*4+r],0)/t.length:0}return{data:E,cells:[c,l,f],min:a.toArray(),size:[c*s.x,l*s.y,f*s.z]}}r.lights_pars_begin=`float leiSun = 1.0;
+`+r.lights_pars_begin,r.lights_fragment_begin=r.lights_fragment_begin.replace(`getDirectionalLightInfo( directionalLight, directLight );`,`getDirectionalLightInfo( directionalLight, directLight );
+		directLight.color *= leiSun;`);var T={map:{value:null},at:{value:new t(0,0,0,0)}},E=null,D=new u,O=n.toHalfFloat;async function ne(e){let t=await fetch(e).then(t=>{if(!t.ok)throw Error(`${e}: ${t.status}`);return t.arrayBuffer()}),n=new Uint8Array(t,0,2),{nx:r,nz:c,x0:d,z0:f,cell:p,h:m,data:h}=await function(e){let t=()=>a(()=>import(`./sunBake-BmltgHaw.js`).then(t=>()=>t.bakeSun(e)),__vite__mapDeps([0,1]),import.meta.url);return new Promise((n,r)=>{try{let i=new Worker(new URL(new URL(`sunBake.worker-BRfxFpNP.js`,import.meta.url).href,``+import.meta.url),{type:`module`});i.onmessage=e=>(i.terminate(),n(e.data)),i.onerror=()=>(i.terminate(),t().then(n,r)),i.postMessage(e)}catch{t().then(n,r)}})}(n[0]===31&&n[1]===139?await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream(`gzip`))).arrayBuffer():t),g=new s(h,r,c,l,o);g.minFilter=g.magFilter=i,g.needsUpdate=!0,E={nx:r,nz:c,x0:d,z0:f,cell:p,h:m,shade:new Float32Array(r*c),data:h},T.map.value?.dispose(),T.map.value=g,T.at.value.set(d,f,1/(r*p),1/(c*p)),D=new u,k=null}var k=null,re=40;function ie(e,t){if(!E)return;let n=D.dot(e);if(n<.99985&&(!k||n<.99)&&(t||=n<.99,D.copy(e),k=ae(E,e)),k){for(let e=t?k.lines:Math.min(k.lines,k.n+re);k.n<e;k.n++)k.line(k.n);k.n<k.lines||(k=null,T.map.value.needsUpdate=!0)}}function ae({nx:e,nz:t,cell:n,h:r,shade:i,data:a},o){let s=Math.hypot(o.x,o.z),c=Math.abs(o.x)>Math.abs(o.z),l=c?o.x:o.z,u=c?o.z:o.x,d=c?e:t,f=c?t:e,p=l>0?1:-1,m=s>1e-6?u/Math.abs(l):0,h=s>1e-6?n*Math.hypot(1,m)*Math.max(o.y,.02)/s:1e3,g=c?1:e,_=c?e:1;return{n:0,lines:d,line:e=>{let t=p>0?d-1-e:e,n=t+p;for(let e=0;e<f;e++){let o=t*g+e*_,s=-100;if(n>=0&&n<d){let t=e+m,a=Math.floor(t),o=t-a;if(a>=0&&a+1<f){let e=n*g+a*_,t=e+_;s=Math.max(r[e],i[e])*(1-o)+Math.max(r[t],i[t])*o-h}}i[o]=s,a[o*4]=O(s)}}}}function A(e){if(!E)return 1;let{nx:t,nz:n,x0:r,z0:i,cell:a,shade:o}=E,s=0,c=0;for(let l=-6;l<=6;l+=3)for(let u=-6;u<=6;u+=3){let d=Math.floor((e.x+u-r)/a),f=Math.floor((e.z+l-i)/a);d<0||f<0||d>=t||f>=n||(c++,o[f*t+d]<e.y&&s++)}return c?s/c:1}var j=`uniform highp sampler2D leiSunMap;
+uniform vec4 leiSunAt;`,M=`
+  float leiContact = 1.0;
+  {
+    vec3 n = inverseTransformDirection( normal, viewMatrix );
+    vec3 p = ( -vViewPosition ) * mat3( viewMatrix ) + cameraPosition;
+    vec2 uv = ( p.xz + n.xz * 0.3 - leiSunAt.xy ) * leiSunAt.zw;
+    if ( all( greaterThan( uv, vec2( 0.0 ) ) ) && all( lessThan( uv, vec2( 1.0 ) ) ) ) {
+      vec3 f = texture( leiSunMap, uv ).rgb;
+      leiSun = smoothstep( -${.35.toFixed(2)}, ${.35.toFixed(2)}, p.y + 0.15 - f.r );
+      float upright = 1.0 - abs( n.y );
+      leiContact = 1.0 - 0.5 * upright * ( 1.0 - smoothstep( 0.0, 0.7, p.y - f.g ) ) * step( -0.3, p.y - f.g )
+        - 0.6 * max( n.y, 0.0 ) * f.b * step( p.y - f.g, 0.6 );
+    }
+  }
+`,N=[-44,-7,-176],P=[44,27,40],oe=e=>e>8?0:e>-60?(8-e)*.2982:20.28+(-60-e)*.655,se=1e3;function F(){let e=[],t=e=>[e[0],e[1]-oe(e[2]),e[2]].every((e,t)=>e>N[t]-8&&e<P[t]+8);for(let n of _){if(n.kind===`tv`||n.kind===`room`||!t(n.at))continue;let r=n.kind===`street`,[i,a,o]=n.at,s=n.kind===`bulb`;e.push({x:i,y:a,z:o,colour:m(n.kelvin),reach:r?16:s?4.5:8,candela:r?.3*n.lumens/Math.PI:(s?1.6:1)*n.lumens/(4*Math.PI),face:r?[0,-1,0]:void 0})}for(let n of g){if(!t(n.at))continue;let[r,i]=n.face;n.size[1]<=.1&&n.nits>=150?e.push({x:n.at[0]+r*.6,y:n.at[1],z:n.at[2]+i*.6,colour:m(v.tube),reach:9,candela:18e3/Math.PI,face:[r,-.35,i],wrap:.6}):e.push({x:n.at[0]+r*.3,y:n.at[1],z:n.at[2]+i*.3,colour:m(n.kelvin),reach:5,candela:n.nits*n.size[0]*n.size[1],face:[r,0,i]})}return e}var ce=()=>F().reduce((e,t)=>e+t.x*3.1+t.y*1.7+t.z+t.candela,0).toFixed(1),I,L=0;function R(e,t){let n=new Float32Array(e.length*6);e.forEach((e,t)=>n.set([e.min.x,e.min.y,e.min.z,e.max.x,e.max.y,e.max.z],t*6)),I??=new Worker(new URL(new URL(`nightBake.worker-fT13UuqX.js`,import.meta.url).href,``+import.meta.url),{type:`module`});let r=++L,a=I;return new Promise((e,o)=>{let s=e=>o(Error(`lamp light: ${e.message}`)),c=({data:n})=>{if(n.n===r){if(a.removeEventListener(`message`,c),a.removeEventListener(`error`,s),r===L){let{bake:e}=n,r=new f(e.data,...e.n);r.minFilter=r.magFilter=i,r.needsUpdate=!0,t(r,e.min,e.size)}e()}};a.addEventListener(`message`,c),a.addEventListener(`error`,s),a.postMessage({n:r,boxes:n,lit:F()},[n.buffer])})}var z=new u(.4,.6,.4),B=4e5,V=3,H=[0,1,2,3].map(e=>[-30,0,30].flatMap(t=>[15,40,68].map(n=>{let r=d.degToRad([90,-90,0,180][e]+t),i=d.degToRad(n);return[Math.sin(r)*Math.cos(i),Math.sin(i),Math.cos(r)*Math.cos(i)]}))),U={skyVis:{value:null},skyVisMin:{value:new u},skyVisSize:{value:new u(1,1,1)},bounceMap:{value:null},bakeMap:{value:null},bounceMin:{value:new u},bounceSize:{value:new u(1,1,1)},bounceSlice:{value:new u(0,1,0)},bounceLight:{value:new e(0,0,0)},nightMap:{value:null},nightMin:{value:new u},nightSize:{value:new u(1,1,1)},nightGain:{value:0},townLight:{value:new e(0,0,0)},skyDeep:{value:0}},W=`
+  #if defined( RE_IndirectDiffuse )
+    irradiance += townLight;
+    if ( nightGain > 0.0 ) {
+      vec3 lampAt = ( -vViewPosition ) * mat3( viewMatrix ) + cameraPosition + inverseTransformDirection( geometryNormal, viewMatrix ) * 0.55;
+      // the volume is laid along the hill (nightBake.ts)
+      float z = lampAt.z;
+      lampAt.y -= ( z > 8.0 ? 0.0 : z > -60.0 ? ( 8.0 - z ) * 0.2982 : 20.28 + ( -60.0 - z ) * 0.655 );
+      lampAt = ( lampAt - nightMin ) / nightSize;
+      if ( all( greaterThan( lampAt, vec3( 0.0 ) ) ) && all( lessThan( lampAt, vec3( 1.0 ) ) ) ) {
+        vec3 lamp = texture( nightMap, lampAt ).rgb;
+        irradiance += lamp * lamp * nightGain;
+        // on paint and glass the lamps about also show as a gleam, most where the surface mirrors what is overhead
+        #if defined( RE_IndirectSpecular )
+          float overhead = max( inverseTransformDirection( reflect( - geometryViewDir, geometryNormal ), viewMatrix ).y, 0.0 );
+          radiance += lamp * lamp * nightGain * RECIPROCAL_PI * ( 1.0 - smoothstep( 0.25, 0.65, material.roughness ) ) * ( 0.15 + 3.0 * pow( overhead, 10.0 ) );
+        #endif
+      }
+    }
+  #endif
+`,le=`uniform highp sampler3D nightMap;
+uniform vec3 nightMin, nightSize;
+uniform float nightGain;
+uniform vec3 townLight;`,G=typeof matchMedia==`function`&&matchMedia(`(pointer: coarse)`).matches,K=null,q=null;function J(){if(!K||!q)return;let[e,t,n]=q.cells,[r,a,o]=K.cells,s=U.bakeMap.value??=new f(new Uint8Array(e*t*n*4),e,t,n),c=s.image.data,{x:l,y:u,z:d}=U.bounceSlice.value,p=(e,t,n,r,i)=>{let a=q.min[n]+(e+.5)/t*q.size[n],o=Math.floor((a-i.min[n])/i.size[n]*r);return o>=0&&o<r?o:-1};for(let i=0;i<n;i++)for(let s=0;s<t;s++)for(let f=0;f<e;f++){let m=f+e*(s+t*i),h=p(f,e,0,r,K),g=p(s,t,1,a,K),_=p(i,n,2,o,K),v=255;if(h>=0&&g>=0&&_>=0){let e=(h+r*(g+a*_))*4;v=(K.data[e]+K.data[e+1]+K.data[e+2]+K.data[e+3])/4}let y=[0,1,2,3].map(r=>q.data[(m+l*e*t*n)*4+r]*(1-d)+q.data[(m+u*e*t*n)*4+r]*d);c[m*4]=v,c[m*4+1]=(y[0]+y[1]+y[2]+y[3])/4,c[m*4+2]=128+(y[0]-y[1])/2,c[m*4+3]=128+(y[2]-y[3])/2}s.minFilter=s.magFilter=i,s.needsUpdate=!0}function Y({data:e,cells:t,min:n,size:r}){q={data:e,cells:t,min:n,size:r};let a=new f(e,t[0],t[1],t[2]*y.length);a.minFilter=a.magFilter=i,a.needsUpdate=!0,U.bounceMap.value?.dispose(),U.bounceMap.value=a,U.bounceMin.value.fromArray(n),U.bounceSize.value.fromArray(r),G&&J()}function ue(e){let t=d.clamp((e/60-y[0])/(y[1]-y[0]),0,y.length-1),n=Math.min(Math.floor(t),y.length-2),r=Math.round((t-n)*16)/16,i=U.bounceSlice.value;(i.x!==n||i.z!==r)&&(i.set(n,n+1,r),G&&J())}function de(e){let t=et(e);t&&X(t)}function et(e,t=e){let n=e.filter(e=>e.max.y>.05);if(!n.length)return null;let r=n.reduce((e,t)=>e.union(t),new p),i=r.min.clone().addScalar(-1.2).setY(0),a=r.max.clone().addScalar(1.2).sub(i),o=z.clone();for(;a.x/o.x*(a.y/o.y)*(a.z/o.z)>B;)o.multiplyScalar(1.25);let[s,c,l]=[Math.ceil(a.x/o.x),Math.ceil(a.y/o.y),Math.ceil(a.z/o.z)];a.set(s*o.x,c*o.y,l*o.z);let u=new Uint8Array(s*c*l*4).fill(255),d=new Uint8Array(s*c*l);for(let e=0;e<l;e++)for(let r=0;r<s;r++){let a=i.x+(r+.5)*o.x,l=i.z+(e+.5)*o.z,f=n.filter(e=>a>e.min.x-6&&a<e.max.x+6&&l>e.min.z-6&&l<e.max.z+6);if(f.some(e=>a>e.min.x-V&&a<e.max.x+V&&l>e.min.z-V&&l<e.max.z+V)&&t.some(e=>a>e.min.x-4&&a<e.max.x+4&&l>e.min.z-4&&l<e.max.z+4))for(let t=0;t<c;t++){let n=i.y+(t+.5)*o.y,p=r+s*(t+c*e);f.some(e=>a>e.min.x&&a<e.max.x&&n>e.min.y&&n<e.max.y&&l>e.min.z&&l<e.max.z)?d[p]=1:H.forEach((e,t)=>{let r=0;for(let[t,i,o]of e)f.some(e=>{let r=(e.min.x-a)/t,s=(e.max.x-a)/t,c=(e.min.y-n)/i,u=(e.max.y-n)/i,d=(e.min.z-l)/o,f=(e.max.z-l)/o;return Math.min(Math.max(r,s),Math.max(c,u),Math.max(d,f))>Math.max(Math.max(Math.min(r,s),Math.min(c,u),Math.min(d,f)),0)})||r++;let i=r/e.length;u[p*4+t]=Math.round(255*i/(1-.35*(1-i)))})}}let f=[1,-1,s,-s,s*c,-s*c];for(let e=0;e<d.length;e++)if(d[e])for(let t=0;t<4;t++){let n=0,r=0;for(let i of f)d[e+i]===0&&(n+=u[(e+i)*4+t],r++);u[e*4+t]=r?n/r:128}return{data:u,cells:[s,c,l],min:i.toArray(),size:a.toArray()}}function X({data:e,cells:t,min:n,size:r}){K={data:e,cells:t,min:n,size:r};let a=new f(e,...t);a.minFilter=a.magFilter=i,a.needsUpdate=!0,U.skyVis.value?.dispose(),U.skyVis.value=a,U.skyVisMin.value.fromArray(n),U.skyVisSize.value.fromArray(r)}var Z=!1;async function Q(e){let t=await fetch(e).then(t=>{if(!t.ok)throw Error(`${e}: ${t.status}`);return t.arrayBuffer()}),n=new Uint8Array(t,0,2),r=n[0]===31&&n[1]===139?await new Response(new Blob([t]).stream().pipeThrough(new DecompressionStream(`gzip`))).arrayBuffer():t,i=Array.from(new Float32Array(r,0,9));return{cells:i.slice(0,3),min:i.slice(3,6),size:i.slice(6),data:new Uint8Array(r,36)}}async function tt(e,t){let[n,r]=await Promise.all([Q(e),Q(t)]);X(n),Y(r),Z=!0}var nt=`
+  float leiOpen = 1.0;
+  #if defined( RE_IndirectDiffuse )
+    vec3 bakeAt = ( ( -vViewPosition ) * mat3( viewMatrix ) + cameraPosition + inverseTransformDirection( geometryNormal, viewMatrix ) * 0.4 - bounceMin ) / bounceSize;
+    if ( all( greaterThan( bakeAt, vec3( 0.0 ) ) ) && all( lessThan( bakeAt, vec3( 1.0 ) ) ) ) {
+      vec4 baked = texture( bakeMap, bakeAt );
+      // the sunlit wall across lights the side that faces it, in its own colour; the other side gets little
+      vec3 face = inverseTransformDirection( geometryNormal, viewMatrix );
+      float back = max( baked.g + 1.6 * dot( face.xz, baked.ba - 0.5 ), 0.15 * baked.g );
+      // (the bake follows each ray to one surface: light goes on round a narrow way, and the photographs' shade
+      // is open. Twice what it found, and a quarter of the sky's light where none shows; under cloud, deeper.)
+      float seen = mix( baked.r, baked.r * baked.r, skyDeep );
+      irradiance = irradiance * ( 0.25 - 0.13 * skyDeep + ( 0.75 + 0.13 * skyDeep ) * seen ) + bounceLight * back * 2.2;
+      leiOpen = 0.12 + 0.88 * seen;
+    }
+  #endif
+  // What a shiny thing shows with no environment map: the sky over the roofs, the walls across the way, the
+  // ground. No texture read.
+  #if defined( RE_IndirectSpecular ) && NUM_HEMI_LIGHTS > 0
+    {
+      vec3 r = inverseTransformDirection( normalize( mix( reflect( - geometryViewDir, geometryNormal ), geometryNormal, material.roughness * material.roughness ) ), viewMatrix );
+      vec3 up = hemisphereLights[ 0 ].skyColor, down = hemisphereLights[ 0 ].groundColor;
+      // the houses across: each front its own height and tone, so a pane or a car door shows shapes, not a wash
+      float round_ = atan( r.x, r.z ) * 6.0;
+      float house = fract( sin( floor( round_ ) * 91.7 ) * 43758.5453 );
+      float eaves = 0.12 + 0.4 * house;
+      // (in a narrow way the wall across is itself in shade)
+      vec3 walls = 0.4 * ( up + down ) * leiOpen * ( 0.15 + 0.85 * fract( house * 7.3 ) );
+      vec3 around = mix( mix( down, walls, smoothstep( -0.25, 0.05, r.y ) ), 1.6 * up, smoothstep( eaves - 0.02, eaves + 0.02, r.y ) );
+      // smooth things only: on rough ground seen at a slant it was a grey veil over the warm shade
+      radiance += around * RECIPROCAL_PI * leiOpen * ( 1.0 - smoothstep( 0.3, 0.7, material.roughness ) );
+    }
+  #endif
+`,rt=`
+  vec3 skyN = inverseTransformDirection( geometryNormal, viewMatrix );
+  vec3 skyP = ( -vViewPosition ) * mat3( viewMatrix ) + cameraPosition;
+  vec3 skyAt = ( skyP + skyN * 0.3 - skyVisMin ) / skyVisSize;
+  float skySeen = 1.0;
+  if ( all( greaterThan( skyAt, vec3( 0.0 ) ) ) && all( lessThan( skyAt, vec3( 1.0 ) ) ) ) {
+    vec4 v = texture( skyVis, skyAt );
+    vec3 w = skyN * skyN;
+    skySeen = w.x * ( skyN.x > 0.0 ? v.r : v.g ) + w.z * ( skyN.z > 0.0 ? v.b : v.a ) + w.y * dot( v, vec4( 0.25 ) );
+  }
+  // Even where no sky shows, light bounces down between the walls: about an eighth.
+  skySeen = 0.12 + 0.88 * mix( skySeen, skySeen * skySeen, skyDeep );
+  #if defined( RE_IndirectDiffuse )
+    irradiance *= skySeen;
+    vec3 bounceAt = ( skyP + skyN * 0.45 - bounceMin ) / bounceSize;
+    if ( all( greaterThan( bounceAt, vec3( 0.0 ) ) ) && all( lessThan( bounceAt, vec3( 1.0 ) ) ) ) {
+      float deep = float( textureSize( bounceMap, 0 ).z ) / HOURS_BAKED;
+      float z = clamp( bounceAt.z, 0.5 / deep, 1.0 - 0.5 / deep );
+      vec4 b = mix( texture( bounceMap, vec3( bounceAt.xy, ( bounceSlice.x + z ) / HOURS_BAKED ) ),
+                    texture( bounceMap, vec3( bounceAt.xy, ( bounceSlice.y + z ) / HOURS_BAKED ) ), bounceSlice.z );
+      vec3 bw = skyN * skyN;
+      float got = bw.x * ( skyN.x > 0.0 ? b.r : b.g ) + bw.z * ( skyN.z > 0.0 ? b.b : b.a ) + bw.y * dot( b, vec4( 0.25 ) );
+      irradiance += bounceLight * got;
+    }
+  #endif
+  #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
+    radiance *= skySeen;
+  #endif
+`;function it(e,t){let n=t&&(G?U.bakeMap.value:U.skyVis.value)!==null,r=n&&G&&T.map.value!==null,i=n?r?2:1:0;e.traverse(e=>{let t=e.material;if(!t?.isMeshStandardMaterial||(t.userData.occluded??0)===i)return;t.userData.occluded=i;let n=t.userData.own??={compile:t.onBeforeCompile,key:t.customProgramCacheKey};t.onBeforeCompile=i?(e,i)=>{n.compile.call(t,e,i),Object.assign(e.uniforms,U),r&&(Object.assign(e.uniforms,{leiSunMap:T.map,leiSunAt:T.at}),e.fragmentShader=e.fragmentShader.replace(`void main() {`,`${j}
+void main() {`).replace(`#include <lights_fragment_begin>`,M+`#include <lights_fragment_begin>`));let[a,o]=G?[`uniform highp sampler3D bakeMap;
+uniform vec3 bounceMin, bounceSize, bounceLight;
+uniform float skyDeep;`,nt]:[`uniform highp sampler3D skyVis, bounceMap;
+uniform vec3 skyVisMin, skyVisSize, bounceMin, bounceSize, bounceSlice, bounceLight;
+uniform float skyDeep;`,rt.replaceAll(`HOURS_BAKED`,y.length.toFixed(1))];e.fragmentShader=e.fragmentShader.replace(`void main() {`,`${a}
+${le}
+void main() {`).replace(`#include <lights_fragment_end>`,`#include <lights_fragment_end>
+  reflectedLight.directSpecular *= 1.0 - 0.7 * smoothstep( 0.5, 0.85, material.roughness );`).replace(`#include <lights_fragment_maps>`,`#include <lights_fragment_maps>
+`+o+(r?`  irradiance *= leiContact;
+`:``)+W)}:n.compile,t.customProgramCacheKey=()=>(n.key===c.prototype.customProgramCacheKey?n.compile.toString():n.key.call(t))+(i?r?`sky-sun`:`sky-seen`:``),t.needsUpdate=!0})}var $=new u;function at(e,t){let n=this.userData.box;n||=(this.updateWorldMatrix(!0,!1),this.userData.box=new p(new u(-.5,-.5,-.5),new u(.5,.5,.5)).applyMatrix4(this.matrixWorld));let{ray:r,near:i,far:a}=e;if(n.distanceToPoint(r.origin)>a||n.containsPoint(r.origin)||!r.intersectBox(n,$))return;let o=r.origin.distanceTo($);if(o<i||o>a)return;let s=[`x`,`y`,`z`].find(e=>Math.abs($[e]-n.min[e])<1e-4||Math.abs($[e]-n.max[e])<1e-4)??`y`,c=new u;c[s]=Math.abs($[s]-n.max[s])<1e-4?1:-1,t.push({distance:o,point:$.clone(),object:this,face:{a:0,b:1,c:2,normal:c,materialIndex:0}})}function ot(e=[]){let t=new Float64Array,n=new Float64Array,r=new Int32Array,i=0,a=null,o={x:0,y:0,z:0};function s(e,t,r,i,a,o,s){let c=e*6,l=n[c],u=n[c+1],d=n[c+2],f=n[c+3],p=n[c+4],m=n[c+5];if(t>=l&&t<=f&&r>=u&&r<=p&&i>=d&&i<=m)return-1;let h=((a>=0?l:f)-t)*a,g=((a>=0?f:l)-t)*a,_=((o>=0?u:p)-r)*o,v=((o>=0?p:u)-r)*o;if(h>v||_>g)return-1;(_>h||h!==h)&&(h=_),(v<g||g!==g)&&(g=v);let y=((s>=0?d:m)-i)*s,b=((s>=0?m:d)-i)*s;return h>b||y>g?-1:((y>h||h!==h)&&(h=y),(b<g||g!==g)&&(g=b),g>=0&&h>=0?h:-1)}let c={set(e){t=new Float64Array(e.length*6),e.forEach((e,n)=>t.set([e.min.x,e.min.y,e.min.z,e.max.x,e.max.y,e.max.z],n*6)),n=t.slice(),r=Int32Array.from(e,(e,t)=>t),i=e.length,a=null},around(e,s,c){if(!(a&&Math.abs(e.x-o.x)<c&&Math.abs(e.y-o.y)<c&&Math.abs(e.z-o.z)<c)){a=o,o.x=e.x,o.y=e.y,o.z=e.z,i=0;for(let a=0;a<t.length;a+=6){if(t[a]>e.x+s||t[a+3]<e.x-s||t[a+1]>e.y+s||t[a+4]<e.y-s||t[a+2]>e.z+s||t[a+5]<e.z-s)continue;let o=i*6;for(let e=0;e<6;e++)n[o+e]=t[a+e];r[i++]=a/6}}},hit(e,t,n){let a=1/t.x,o=1/t.y,l=1/t.z,u=n;c.last=-1;for(let t=0;t<i;t++){let n=s(t,e.x,e.y,e.z,a,o,l);n>=0&&(n<u||n===u&&c.last<0)&&(u=n,c.last=r[t])}return u},crossed(e,t,n,r){let a=1/t.x,o=1/t.y,c=1/t.z,l=0;for(let t=0;t<i&&l<r;t++){let r=s(t,e.x,e.y,e.z,a,o,c);r>=0&&r<=n&&l++}return l},last:-1};return c.set(e),c}export{ie as _,de as a,it as c,se as d,R as f,A as g,ne as h,G as i,U as l,F as m,at as n,ue as o,ce as p,Z as r,tt as s,ot as t,Y as u,x as v,w as y};

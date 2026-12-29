@@ -1,1 +1,0 @@
-import{D as e,_ as t,g as r}from"./hill-DzX24gVY.js";import{n}from"./quadra-hjybT0rs.js";var i=null,a=e=>void(i=e),o=(a,o)=>i?i(a,o):o<-60?t(r(o)):a>n.x0&&a<n.x1&&o>n.z0&&o<n.z1?0:a<-7.6?Math.max(0,e(o)-5):a>7.6?Math.max(0,e(o)-3):e(o);export{a as n,o as t};
