@@ -1,1 +1,0 @@
-var e=new URL(`wesley-pc-QncVg3S5.glb`,import.meta.url).href,t=new URL(`wesley-phone-C47mSZrV.glb`,import.meta.url).href;export{e as n,t};

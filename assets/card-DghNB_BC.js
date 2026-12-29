@@ -1,0 +1,1 @@
+var e={astc:!1};export{e as t};
