@@ -1,0 +1,1 @@
+import{L as e,Ut as t,jt as n}from"./index-DCf6OXAB.js";var r=r=>({...n(r),grown:t(r,e().minute)||void 0});export{r as asCut};
