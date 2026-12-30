@@ -1,0 +1,42 @@
+{
+ "release": "5be9b9fb4ffc0d99",
+ "files": [
+  {
+   "name": "door.mjs",
+   "size": 1465,
+   "sha256": "ae164cd25456630c41ed226fea37b31de1285eb5b611746340a16788686e5f3c"
+  },
+  {
+   "name": "world.bin",
+   "size": 811968,
+   "sha256": "2a2c2bf93573a2e11e05d5938f512c8b7023afe96e17dc71b663a841dcada758"
+  },
+  {
+   "name": "server.mjs",
+   "size": 155801,
+   "sha256": "f93148e994a31d0627c9689317a0afd6947da5a20ecde1fe164f3ed323cefe3f"
+  }
+ ],
+ "tools": {
+  "node": {
+   "arm64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-arm64.tar.gz",
+    "sha256": "c43161714546e5d65752727747aa2cec49248b03429bc26d406a8c1b097cee85"
+   },
+   "x64": {
+    "url": "https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.gz",
+    "sha256": "041b90ba23e6cdf953295aa9eb437e4eba1e161eb492d52b63c1860ae428a463"
+   }
+  },
+  "cloudflared": {
+   "arm64": {
+    "url": "https://pkg.cloudflare.com/cloudflared/pool/main/c/cloudflared/cloudflared_2026.12.2_arm64.deb",
+    "sha256": "4965447dd47f3a30d3a98cc6b2f17e3bdacf2576d7a987a934b38986397caa33"
+   },
+   "x64": {
+    "url": "https://pkg.cloudflare.com/cloudflared/pool/main/c/cloudflared/cloudflared_2026.12.2_amd64.deb",
+    "sha256": "a260a36f2ca67f64f71c8cdfda0e1c7a5c8bc32c6da0bb186f4a3e4481a11ac9"
+   }
+  }
+ }
+}
