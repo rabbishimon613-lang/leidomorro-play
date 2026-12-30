@@ -1,0 +1,1 @@
+var e=new Set,t=()=>[...e].some(e=>e()),n={now:!1};export{n,e as r,t};

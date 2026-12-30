@@ -1,0 +1,1 @@
+import{At as e,Ht as t,I as n}from"./index-Dwfw-ijR.js";var r=r=>({...e(r),grown:t(r,n().minute)||void 0});export{r as asCut};
