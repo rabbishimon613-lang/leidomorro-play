@@ -1,5 +1,5 @@
 {
- "release": "5be9b9fb4ffc0d99",
+ "release": "3ba349b9e09f9777",
  "files": [
   {
    "name": "door.mjs",
@@ -14,7 +14,7 @@
   {
    "name": "server.mjs",
    "size": 155801,
-   "sha256": "f93148e994a31d0627c9689317a0afd6947da5a20ecde1fe164f3ed323cefe3f"
+   "sha256": "674b945f69eef107f1ce59f2c827128c3f783cf584dac4449a18e0e30595e179"
   }
  ],
  "tools": {
