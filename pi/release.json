@@ -1,5 +1,5 @@
 {
- "release": "db17de4da0d287f7",
+ "release": "076ec0cb78fea1e0",
  "files": [
   {
    "name": "door.mjs",
@@ -8,13 +8,13 @@
   },
   {
    "name": "world.bin",
-   "size": 811968,
-   "sha256": "2a2c2bf93573a2e11e05d5938f512c8b7023afe96e17dc71b663a841dcada758"
+   "size": 1096244,
+   "sha256": "91289c78d3c0f227c44272c87ab2b84307cbb1db58c84bde99f0c74a6368920d"
   },
   {
    "name": "server.mjs",
-   "size": 155801,
-   "sha256": "86c08c6466206b22673dc5f67ef1ea0150d3e54adbc9c110cba039d3004d491b"
+   "size": 166061,
+   "sha256": "3cb2d8b922446bd74c195f8bc154803353eee5b7b7fdb40860b905586515ce1a"
   }
  ],
  "tools": {
